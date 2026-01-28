@@ -1,0 +1,459 @@
+%====================================================
+% MUST COMPILE WITH XeLaTeX
+% Put font files in the same folder as the .tex file
+%====================================================
+% Proceedings Template (THA)
+% The 17th National Science Research Conference (SRC17)
+% Faculty of Science, Srinakharinwirot University
+%====================================================
+
+%!TEX TS-program = xelatex
+%!TEX encoding = UTF-8 Unicode
+
+\documentclass[12pt, a4paper]{article}
+
+\usepackage{geometry,graphicx}
+\usepackage{amssymb, amsmath, amsthm}
+\usepackage{fancyhdr}
+\usepackage{newtxtext,newtxmath}
+\usepackage{tikz}
+%\usepackage[hang,flushmargin]{footmisc}
+\geometry{top=3.81cm, bottom=3.81cm, left=2.54cm, right=2.54cm, headheight=3cm, headsep = 1cm}
+
+\usepackage[T1]{fontenc}
+\usepackage{indentfirst}
+
+%%%References
+\usepackage{etoolbox}
+\apptocmd{\thebibliography}{\setlength{\itemsep}{0pt}}{}{}
+\usepackage{cite}
+\usepackage{enumitem}
+
+%%
+\newcommand\blfootnote[1]{\let\thefootnote\relax\footnotetext{\ignorespaces #1}}
+\addtolength{\footnotesep}{1pt}
+
+\AddToHook{begindocument/end}{\renewcommand{\thefootnote}{\fnsymbol{footnote}}}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%
+% SETUP FOR THAI LANGUAGE
+%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\usepackage{polyglossia}
+\usepackage{fontspec}
+\usepackage{xltxtra}
+\usepackage{xunicode}
+\XeTeXlinebreaklocale "th"
+\XeTeXlinebreakskip = 0pt plus 0pt 
+\defaultfontfeatures{Mapping=tex-text} 
+
+\newfontfamily\thaifont{THSarabunNew.ttf}[
+    Path,
+    BoldFont= THSarabunNew Bold.ttf,
+    ItalicFont=THSarabunNew Italic.ttf,
+    BoldItalicFont=THSarabunNew BoldItalic.ttf,
+    Scale = 1.35]
+\newfontfamily\thaifonttt{Sarabun-Regular.ttf}[
+    Path,
+    Script = Thai,
+    Scale = 0.95]
+\setmainlanguage{thai}
+\renewcommand{\baselinestretch}{1.3}
+
+\usepackage[Latin,Thai]{ucharclasses}
+\setTransitionsForLatin
+  {\begingroup\rmfamilylatin}
+  {\endgroup}
+  
+%%% encourage hyphenation
+\hyphenpenalty=-2000
+\tolerance=900
+\setlength{\emergencystretch}{0.25em}
+
+\makeatletter
+\newcommand{\verbatimfont}[1]{\def\verbatim@font{#1}}%
+\makeatother
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\newenvironment{SRC-abstract}[5][]{
+  \begin{centering}
+    {\renewcommand\textsuperscript[1]{}\par}
+    \vspace*{0.5cm}
+    {\linespread{1.241}\selectfont {\Large\bfseries #2}\par}
+    \bigskip
+    {#3\par}
+    \bigskip
+    {\small #5\par}
+    \medskip
+    {\small \corresponding Corresponding author: #4\par}
+    \bigskip\bigskip
+    {{\large\bfseries Abstract}\par}
+    \bigskip
+\end{centering}
+}{ 
+%  \bigskip
+%  \hrule
+  \bigskip
+}
+
+\newenvironment{SRC-abstract-TH}[5][]{
+  \begin{centering}
+    {\renewcommand\textsuperscript[1]{}\par}
+    \vspace*{0.5cm}
+    {\linespread{1.241}\selectfont {\Large\bfseries #2}\par}
+    \bigskip
+    {#3\par}
+    \bigskip
+    {\small #5\par}
+    \medskip
+    {\small \corresponding ผู้ประพันธ์บรรณกิจ: #4\par}
+    \bigskip\bigskip
+    {{\large\bfseries บทคัดย่อ}\par}
+    \bigskip
+\end{centering}
+}{ 
+%  \bigskip
+%  \hrule
+  \bigskip
+}
+
+
+\renewcommand{\headrulewidth}{0pt}
+
+\newcommand{\mykeywords}[1]{%
+    \noindent \textbf{Keywords:} #1 \par
+}
+
+\newcommand{\mykeywordsTH}[1]{%
+    \noindent \textbf{คำสำคัญ:} #1 \par
+}
+
+\newcommand{\speaker}[1]{}
+\newcommand{\corresponding}{\textsuperscript{*}}
+
+\pagestyle{fancy}
+\fancyhead[L]{\footnotesize
+The 17\textsuperscript{th} National Science Research Conference (SRC17)\\
+Faculty of Science, Srinakharinwirot University}
+\fancyfoot[C]{\thepage}
+\fancyhead[R]{\footnotesize
+SRC17 LaTeX Template THA 280126\\ }
+
+%%%%%%% Use AMSLaTeX Theorem Style %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\theoremstyle{plain}
+\newtheorem{theorem}{ทฤษฎีบท}[section]
+\newtheorem{lemma}[theorem]{บทตั้ง}
+\newtheorem{proposition}[theorem]{ประพจน์}
+\newtheorem{conjecture}[theorem]{ข้อความคาดการณ์}
+\newtheorem{corollary}[theorem]{บทแทรก}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{บทนิยาม}
+\newtheorem{example}[theorem]{ตัวอย่าง}
+\newtheorem{question}[theorem]{คำถาม}
+\newtheorem{problem}[theorem]{ข้อปัญหา}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{หมายเหตุ}
+\renewcommand*{\proofname}{พิสูจน์}
+
+\numberwithin{equation}{section}
+\renewcommand{\figurename}{รูปที่}
+\renewcommand{\tablename}{ตารางที่}
+
+%%%%%%%%%%%%%%% DO NOT make any changes above %%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%% PLEASE CUSTOMIZE  BELOW  %%%%%%%%%%%%%%%%%%%%%%%%%
+%
+%------------  Insert any required packages and definitions here --------------
+
+%\usepackage{showframe}
+% \usepackage{xxx}
+
+\newcommand{\myvec}[1]{\mathbf{#1}}
+%%%%%%
+
+%============   END OF CUSTOMIZATION  ===================
+
+\usepackage[hidelinks, hyperfootnotes=false]{hyperref}
+\hypersetup{
+    colorlinks=true, 
+    linkcolor=blue,
+    citecolor=blue,
+    filecolor=blue,
+    urlcolor=blue,
+}
+
+\allowdisplaybreaks
+\begin{document}
+
+\setcounter{section}{0}
+
+%%%%%%%%%%%%%%%%%%%%%  START YOUR DOCUMENT HERE %%%%%%%%%%%%%%%%%%%%%%%%
+
+%%%%%%%%%%%%%%%%%% ABSTRACT %%%%%%%%%%%%%%%%%%%%
+% INCLUDE both Thai and English titles and abstracts.
+% Use the following command to write your abstract:
+%
+% English Abstract
+%
+% \begin{SRC-abstract}[OXXX99]
+% {Title} Use APA7 formatting (capitalize major words)
+% {Authors (use \textsuperscript as institution markers, 
+%                 use \speaker{Author Name} to indicate each speaker,
+%                 and use \corresponding to indicate the corresponding author by putting it AFTER the name)}
+% {Corresponding author email}
+% {Institutions (use \textsuperscript as institution markers)}
+% Abstract text
+% \end{SRC-abstract}
+%
+% Thai Abstract
+%
+% \begin{SRC-abstract-TH}[OXXX99]
+% {Thai Title} Thai Title
+% {Authors (in Thai) (use \textsuperscript as institution markers, 
+%                 use \speaker{Author Name} to indicate each speaker,
+%                 and use \corresponding to indicate the corresponding author by putting it AFTER the name)}
+% {Corresponding author email}
+% {Institutions (in Thai) (use \textsuperscript as institution markers)}
+% Abstract text in Thai
+% \end{SRC-abstract-TH}
+%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%% THAI TITLE AND ABSTRACT
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\begin{SRC-abstract-TH}[AAA999]
+{ชื่อเรื่อง} %TITLE
+{ชื่อผู้เขียนคนแรก\textsuperscript{1}, 
+ชื่อผู้เขียนคนที่สอง\textsuperscript{1}
+และ ชื่อผู้เขียนคนที่สาม\textsuperscript{2,}\corresponding
+} %AUTHORS
+{corresponding@email.com
+} %CORRESPONDING AUTHOR's EMAIL
+{\textsuperscript{1}ภาควิชาคณิตศาสตร์ คณะวิทยาศาสตร์ มหาวิทยาลัยศรีนครินทรวิโรฒ กรุงเทพมหานคร 10110\\ \smallskip
+\textsuperscript{2}ภาควิชาชีววิทยา คณะวิทยาศาสตร์ มหาวิทยาลัยนเรศวร จังหวัดพิษณุโลก 65000
+} %AFFILIATIONS
+
+%YOUR ABSTRACT GOES HERE
+บทคัดย่อภาษาไทยไม่ควรเกิน 250 คำ 
+โดยให้ใช้แบบและขนาดอักษรของข้อความต่าง ๆ ดังในไฟล์นี้ 
+และไม่มีการอ้างอิงในบทคัดย่อ แนะนำให้ผู้เขียนใช้ลำดับการเขียนบทคัดย่อดังนี้  
+
+1) ความเป็นมาและความสำคัญของปัญหา: วางคำถามในบริบทกว้าง ๆ และเน้นวัตถุประสงค์ของการวิจัย 
+
+2) วิธีการดำเนินการวิจัย: อธิบายวิธีการหลักที่ใช้ในงานวิจัยสั้นๆ 
+
+3) ผลการวิจัย: สรุปผลการค้นที่พบหลัก ๆ ของบทความ และ 
+
+4) สรุปผลการวิจัยและอภิปรายผล: ระบุข้อสรุปหลักหรือการตีความ 
+
+บทคัดย่อควรแสดงวัตถุประสงค์ของบทความแต่ต้องไม่มีผลที่ไม่ได้นำเสนอและไม่ควรสรุปเกินจริง
+\end{SRC-abstract-TH}
+
+%%%%%%%%%%%%%%%%% Thai Keywords %%%%%%%%%%%%%%%%%%%%%%
+
+\mykeywordsTH{คำสำคัญ 1, คำสำคัญ 2, คำสำคัญ 3} %Please include 3-5 keywords here. Use comma to separate items in the list.
+\clearpage
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%% ENGLISH TITLE AND ABSTRACT
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\renewcommand{\baselinestretch}{1}\selectfont
+\begin{SRC-abstract}[AAA999] %%Do not make any change to the placeholder presentation code.
+{Your Title Goes Here} %TITLE
+{First Author\textsuperscript{1}, 
+Second Author\textsuperscript{1},
+and Third Author\textsuperscript{2,}\corresponding
+} %AUTHORS
+{corresponding@email.com
+} %CORRESPONDING AUTHOR's EMAIL
+{\textsuperscript{1}Department of Mathematics, Faculty of Science, Srinakharinwirot University, Bangkok, 10110\\ \smallskip
+\textsuperscript{2}Department of Biology, Faculty of Science, Nareasuan University, Phitsanulok, 65000
+} %AFFILIATIONS
+
+%YOUR ABSTRACT GOES HERE
+Write a concise and compelling abstract of no more than 250 words. Your abstract should pique the reader's interest and provide a clear overview of your research.
+To achieve this, structure your abstract as follows:
+
+1) Background: Briefly introduce the broader context of your research and clearly state the specific research question or problem you address.
+ 
+2) Method: Outline the primary methods or techniques used to investigate your research question.
+ 
+3) Result: Summarize the key findings of your study.
+ 
+4) Conclusion: Present the main conclusions or interpretations drawn from your results.
+ 
+Your abstract should accurately reflect the content of your full paper. Avoid making exaggerated claims or introducing results that will not be presented at the conference.
+\end{SRC-abstract}
+
+%%%%%%%%%%%%%%%%% English Keywords %%%%%%%%%%%%%%%%%%%%%%
+
+\mykeywords{keyword1, keyword2, keyword3} %Please include 3-5 keywords here. Use comma to separate items in the list.
+\clearpage
+
+\renewcommand{\baselinestretch}{1.3}\selectfont
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%% Content
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\section{บทนำ}\label{yourname:intro}
+บทความนี้ใช้ฟอนต์ THSarabunNew และ Sarabun ให้วางไฟล์ฟอนต์ทั้ง 5 ไฟล์ไว้ในโฟลเดอร์เดียวกันกับไฟล์ .tex เสมอ ทำการประมวลผลด้วย XeLaTeX (การตัดคำภาษาไทยใน XeLaTeX อาจจะมีความไม่สมบูรณ์ ต้องมีการตรวจทานทุกครั้ง) ใช้การแบ่ง section ด้วยคำสั่งมาตรฐานของ LaTeX
+ 
+บทนำควรเป็นการปูพื้นฐานความรู้ที่เกี่ยวข้องกับหัวข้อวิจัย อธิบายถึงความสำคัญและความจำเป็นของการศึกษา รวมถึงระบุวัตถุประสงค์ของงานอย่างชัดเจน ควรครอบคลุมการทบทวนวรรณกรรมที่เกี่ยวข้อง ชี้ให้เห็นถึงช่องว่างทางความรู้หรือประเด็นที่ยังไม่ได้รับการแก้ไข และสรุปคำถามหรือสมมติฐานที่เป็นหัวใจสำคัญของการศึกษา เพื่อสร้างความชัดเจนและเน้นย้ำถึงความสำคัญของงานวิจัยนี้ต่อวงการวิชาการ
+
+\subsection{การอ้างอิง}
+โปรดใช้ระบบและคำสั่งของ \LaTeX\ ในการอ้างอิง โดยใช้รูปแบบการเขียนอ้างอิงแทรกในเนื้อหาโดยใช้ตัวเลขภายในวงเล็บเหลี่ยม (square brackets) และเรียงลำดับเอกสารอ้างอิงตามลำดับที่ปรากฏในบทความ ดังตัวอย่างในย่อหน้าถัดไป ทุกรายการในเอกสารอ้างอิงต้องได้รับการอ้างถึงในเนื้อหาด้วย การเขียนเอกสารอ้างอิงให้ใช้แบบ Vancouver โดยสามารถ
+ดูตัวอย่างรูปแบบการเขียนอ้างอิงได้จากหลักเกณฑ์การเตรียมต้นฉบับและ source file ศึกษาวิธีการอ้างอิงเพิ่มเติมได้ที่ \url{https://lib.swu.ac.th/wp-content/uploads/2025/04/bibliographic-manual-3-VancouverSWU_Citation-260121.pdf}
+
+นักวิจัยจำนวนมากได้ศึกษาบริเวณปิดรูปดาว \cite{yourname:book, yourname:bookthai, yourname:bookchapter, yourname:bookchapterthai} โดย Theerakarn  \cite{yourname:article} ได้แสดงว่ากราฟของสมการเชิงโพลาร์ที่มีจุดกำเนิดเป็นจุดศูนย์กลางของเส้นรอบรูปจะมีจุดปลายแหลมหรือจุดมุมเสมอ เว้นแต่กราฟนั้นสมมาตรรอบศูนย์
+
+\subsection{สัญลักษณ์และสมการทางคณิตศาสตร์}
+สามารถแทรกสัญลักษณ์ทางคณิตศาสตร์ระหว่างบรรทัด เช่น $y'+4y^2=0$ หรือแสดงระหว่างบรรทัด
+\[
+	\vec{a}\times\vec{b} = \vec{c}+\sum_{i=1}^n C_i 
+\]
+ลำดับตัวเลขของสมการจะปรากฏด้านขวาของสมการโดยระบุเป็นหมายเลขของหัวข้อ (section) ตามด้วยลำดับหมายเลขสมการ ดังตัวอย่างต่อไปนี้
+\begin{equation}\label{yourname:eq15}
+	h =T \left ( \sum_{i=1}^n x_i \otimes y_i \right ).
+\end{equation}
+
+ทุกคำสั่ง label ภายในและ cite ควรขึ้นต้นด้วยนามสกุลของผู้เขียนคนแรก ดังนี้
+\begin{verbatim}
+YourName:ref
+\end{verbatim}
+เช่น ถ้านามสกุลของผู้เขียนคนแรกคือ ``Peters,'' ควรตั้ง label และ cite ว่า
+\begin{verbatim}
+\label{peters:eq15}
+\end{verbatim}
+
+\subsection{Theorem Style}
+ใช้คำสั่ง \LaTeX สำหรับการอ้างอิงภายใน เช่น ดูตอนที่ \ref{yourname:intro_I} และดูสมการ (\ref{yourname:eq15}) และใช้คำสั่งของ package amsthm สำหรับนิยาม บทตั้ง ทฤษฎีบท ฯลฯ
+
+\begin{definition}
+ให้ $A \subseteq \mathbb{R}^n$ เป็นเซตนูน  เรียกจุด $x \in A$ ว่า\emph{จุดสุดขีด} ถ้า $\dots$
+\end{definition}
+
+\begin{theorem}
+	ข้อความทฤษฎีบท
+\end{theorem}
+\begin{proof}
+   บทพิสูจน์ทิ้งไว้ให้เป็นแบบฝึกหัดของผู้อ่าน
+\end{proof}
+
+\begin{lemma}
+	ข้อความบทตั้ง
+\end{lemma}
+
+\subsection{รูปและตาราง}
+ใช้ floats สำหรับรูปภาพและตาราง โดยวางไฟล์ภาพไว้ในโฟลเดอร์เดียวกันกับไฟล์ .tex บีบอัดทุกไฟล์เป็นไฟล์ .zip เพียงไฟล์เดียวเพื่อส่งบทความ
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=5cm]{src17_logo.png}
+\caption{โลโก้ SRC17}
+\label{yourname:ammlogo}
+\end{figure}
+
+\begin{table}[h]
+\caption{เจ้าภาพการประชุมวิทยาศาสตร์วิจัย}
+\begin{center}
+\begin{tabular}{clc}  \hline
+SRC & Host & Year\\ \hline\hline
+ $17^{th}$ & SWU &$2026$ \\ 
+$16^{th}$ & MSU &$2025$ \\ 
+$15^{th}$ & BUU &$2024$ \\ 
+$14^{th}$ & UP &$2023$ \\ 	 
+\hline
+\end{tabular}
+\label{yourname:tableofamm}
+\end{center}
+\end{table}
+
+\section{อุปกรณ์และวิธีทดลอง}\label{yourname:methods}
+ส่วนนี้ควรให้รายละเอียดที่เพียงพอสำหรับการดำเนินงาน สำหรับวิธีการทดลองที่เคยได้รับการตีพิมพ์เผยแพร่มาแล้ว ควรระบุโดยใช้การอ้างอิง
+
+\subsection{หัวข้อย่อย}\label{yourname:intro_I}
+แบ่งหัวข้อและหัวข้อย่อยโดยใช้คำสั่งมาตรฐานของ \LaTeX\
+
+\subsubsection{ห้วข้อย่อยระดับถัดมา}
+ข้อความของคุณ
+
+\section{ผลการทดลอง}
+ผลการทดลองควรมีความชัดเจนและรัดกุม
+
+\section{สรุปและอภิปรายผลการทดลอง}
+ส่วนอภิปรายควรเป็นการตีความผลการศึกษา เชื่อมโยงข้อมูลที่ได้กับงานวิจัยที่มีอยู่และเน้นย้ำถึงความสำคัญของผลการวิจัย นอกจากนี้ควรกล่าวถึงข้อจำกัดของการศึกษาอย่างตรงไปตรงมา และเสนอแนวทางสำหรับการวิจัยในอนาคตโดยเน้นถึงผลกระทบที่กว้างขึ้นของผลที่ได้รับ
+
+\section*{กิตติกรรมประกาศ}
+ควรระบุการขอบคุณบุคคล เงินทุนวิจัย หรือกองทุนต่าง ๆ ไว้ในส่วนนี้ โดยควรระบุชื่อหน่วยงานที่ให้ทุนหรือทุนการศึกษาด้วยชื่อเต็ม
+
+\renewcommand{\refname}{เอกสารอ้างอิง}
+
+\begin{thebibliography}{99}
+%Please type your references directly into the source file.
+%Please order your bibliography items in the order they appear in the text.
+
+%%% Book
+\bibitem{yourname:book}
+Gopal D, Kumam P, Abbas M. Background and recent developments of metric fixed point theory. New York: Taylor \& Francis Group LLC; 2017.
+
+\bibitem{yourname:bookthai}
+อัจฉรา หาญชูวงศ์. ทฤษฎีจำนวน. กรุงเทพฯ:โรงพิมพ์แห่งจุฬาลงกรณ์มหาวิทยาลัย; 2542.
+
+%%% Book Chapter
+\bibitem{yourname:bookchapter}
+Dorko A. What do we know about student learning from online mathematics homework? In: Howard JP II, Beyes JF, editors. Teaching and learning mathematics online. Boca Raton: C\&H/CRC Press; 2020. p. 17--42.
+
+\bibitem{yourname:bookchapterthai}
+วรวรรณ จิตต์ธรรม. โรคหัวใจพิการแต่กำเนิดที่พบได้บ่อย. ใน: วรวรรณ จิตต์ธรรม, จิรนันท์ วีรกุล, ญาศินี อภิรักษ์นภานนท์, ชุติมา เผือกสามัญ, บรรณาธิการ. กุมารเวชศาสตร์ในเวชปฏิบัติ. พิษณุโลก: สํานักพิมพ์มหาวิทยาลัยนเรศวร; 2565. น. 243--80.
+
+%%% Journal article
+\bibitem{yourname:article} 
+Theerakarn T. On the center of surface area of the boundary of a star-shaped region. College Math J. 2023;54(3):326--36.
+
+%%% Multiple authors : less than 7
+\bibitem{yourname:multiple} 
+Isariyapalakul S, Pho-on W, Khemmani V. The true twin classes-based investigation for connected local dimensions of connected graphs. AIMS Math. 2024;9(4):9435--9446.
+
+%%% Multiple authors : 7 or more
+\bibitem{yourname:seven} 
+Weikert S, Freyer D, Weih M, Isaev N, Busch C, Schultze J, et al. Rapid $Ca^{2+}$-dependent NO-production from central nervous system cells in culture measured by NO-nitrite/ozone chemoluminescence. Brain Res. 1997;748:1--11.
+
+%%% Article in other language
+\bibitem{yourname:lang} 
+คุณัชญ์ ศิริสมบูรณ์เวช, ชัญญา เล็กเจริญศรี, ณหทัย ฤกษ์ฤทัยรัตน์, ศิริสุดา อินสกุล. เกมลูกเต๋าฮอกกับกติกาเพิ่มเติม. วารสารคณิตศาสตร์โดยสมาคมคณิตศาสตร์แห่งประเทศไทย ในพระบรมราชูปถัมภ์. 2566;68(709):1--18.
+
+%%% Article in Conference Proceedings
+\bibitem{yourname:proceedings}
+Chaddock TE. Gastric emptying of a nutritionally balanced liquid diet. In: Daniel EE, editor. Proceedings of the Fourth International Symposium on Gastrointestinal Motility, ISGM4; 1973 Sep 4--8; Seattle, WA. Vancouver: Mitchell Press; 1974. p. 83--92.
+
+\bibitem{yourname:proceedingsthai}
+ชนากานต์ อินทศรี, ฐาปนา ชลธนานารถ. ค่าความชุกของการติดตัวอ่อนพยาธิใบไม้ในหอยฝาเดียวในพื้นที่เกษตรกรรมจังหวัดฉะเชิงเทรา. ใน: งานประชุมวิชาการเกษตร ครั้งที่ 20; 28--29 มกราคม 2562; คณะเกษตรศาสตร์ มหาวิทยาลัยขอนแก่น. ขอนแก่น: แก่นเกษตร; 2562. น. 283--8.
+
+%%% Website
+\bibitem{yourname:website} 
+Cancer Research UK. Cancer statistics reports for the UK [Internet]. 2003 [cited 2003 Mar 13]. Available from: \url{http://www.cancerresearchuk.org/aboutcancer/statistics/cancerstatsreport/}
+
+\bibitem{yourname:websitethai} สำนักงานประกันสังคม [อินเทอร์เน็ต]. นนทบุรี: สำนักงาน; 2568 [เข้าถึงเมื่อ 27 ธ.ค. 2568]. เข้าถึงได้จาก: \url{https://www.sso.go.th/wpr/main}
+
+%%% Translated Book
+\bibitem{yourname:translated} 
+Luria AR. The mind of a mnemonist. Solotarof L, translator. New York: Avon Books; 1969.
+
+\bibitem{yourname:translated_thai} 
+ดี.ดี. ไฮเซอรอตต์. มนุษยสัมพันธ์: กลยุทธ์การสื่อสารเพื่อความสำเร็จของธุรกิจ. วัฒนา พัฒนพงศ์,
+ผู้แปล. กรุงเทพฯ: ต้นอ้อ; 2536.
+
+%%% Thesis
+\bibitem{yourname:thesis} 
+Pho-on W. Gromov boundaries of complexes associated to surfaces [dissertation]. Champaign (IL): University of Illinois at Urbana-Champaign; 2017. 
+
+\bibitem{yourname:thesisthai}
+พงษ์พัฒน์ เวชสิทธิ์. การศึกษาโปรตีนจากพิษงูแมวเซาที่มีผลต่อการทำงานของไตในหนูขาว [ปริญญานิพนธ์ปริญญาวิทยาศาสตรมหาบัณฑิต]. กรุงเทพฯ: มหาวิทยาลัยศรีนครินทรวิโรฒ; 2542.
+
+\end{thebibliography}
+
+\end{document}
